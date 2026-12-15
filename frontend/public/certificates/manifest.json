@@ -1,0 +1,167 @@
+[
+  {
+    "issuer": "IBM (IBMMooc / IBMCEP)",
+    "id": "ibm-genai-internship",
+    "category": "AI & Data Science",
+    "issue_date": "2026-09-26",
+    "file_path": "/certificates/ibm-virtual-internship-genai-2026.jpg",
+    "format": "jpg",
+    "verification_url": null,
+    "title": "Virtual Internship via FSP – Generative AI (PBELGEN331IN)",
+    "featured": true
+  },
+  {
+    "issuer": "NASSCOM FutureSkills Prime (IT-ITeS SSC)",
+    "id": "nasscom-eda",
+    "category": "AI & Data Science",
+    "issue_date": "2026-07-31",
+    "file_path": "/certificates/nasscom-exploratory-data-analysis-2026.jpg",
+    "format": "jpg",
+    "verification_url": null,
+    "title": "Exploratory Data Analysis (Assessment Certificate)",
+    "featured": true
+  },
+  {
+    "issuer": "TCS iON & MPIT–CoE (AI for All)",
+    "id": "tcs-ion-genai",
+    "category": "AI & Data Science",
+    "issue_date": "2026-07",
+    "file_path": "/certificates/tcs-ion-genai-and-ai-cybersecurity-2026.jpg",
+    "format": "jpg",
+    "verification_url": null,
+    "title": "Generative AI Essentials & AI and Cybersecurity Awareness",
+    "featured": true
+  },
+  {
+    "issuer": "AWS Academy",
+    "id": "aws-cloud-foundations",
+    "category": "Cloud & Cybersecurity",
+    "issue_date": "2026-08-04",
+    "file_path": "/certificates/aws-academy-cloud-foundations-2026.jpg",
+    "format": "jpg",
+    "verification_url": "https://www.credly.com/go/xSVSzO5h",
+    "title": "AWS Academy Graduate – Cloud Foundations (20 Hours)",
+    "featured": true
+  },
+  {
+    "issuer": "Palo Alto Networks Cybersecurity Academy",
+    "id": "palo-alto-instructor-secops",
+    "category": "Cloud & Cybersecurity",
+    "issue_date": "2026-12-07",
+    "file_path": "/certificates/palo-alto-instructor-secops-configuration.pdf",
+    "format": "pdf",
+    "verification_url": "https://paloaltonetworksacademy.net/mod/customcert/verify_certificate.php",
+    "title": "Security Operations Configuration (Authorized Academy Instructor)",
+    "featured": true
+  },
+  {
+    "issuer": "Palo Alto Networks Cybersecurity Academy",
+    "id": "palo-alto-cloud-automation",
+    "category": "Cloud & Cybersecurity",
+    "issue_date": "2026-08-17",
+    "file_path": "/certificates/palo-alto-cloud-security-automation.pdf",
+    "format": "pdf",
+    "verification_url": "https://paloaltonetworksacademy.net/mod/customcert/verify_certificate.php",
+    "title": "Cloud Security Automation",
+    "featured": true
+  },
+  {
+    "issuer": "Red Hat",
+    "id": "redhat-linux-rh104",
+    "category": "Cloud & Cybersecurity",
+    "issue_date": "2026-12-01",
+    "file_path": "/certificates/redhat-linux-fundamentals-rh104.pdf",
+    "format": "pdf",
+    "verification_url": "https://www.credly.com/badges/9a250353-b9e2-471d-ae9e-50e8906cfef7",
+    "title": "Red Hat Training: Getting Started with Linux Fundamentals (RH104 - RHA) v9.1",
+    "featured": true
+  },
+  {
+    "issuer": "Palo Alto Networks Cybersecurity Academy",
+    "id": "palo-alto-cloud-fundamentals",
+    "category": "Cloud & Cybersecurity",
+    "issue_date": "2026-07-29",
+    "file_path": "/certificates/palo-alto-cloud-security-fundamentals.pdf",
+    "format": "pdf",
+    "verification_url": "https://paloaltonetworksacademy.net/mod/customcert/verify_certificate.php",
+    "title": "Cloud Security Fundamentals",
+    "featured": false
+  },
+  {
+    "issuer": "Palo Alto Networks Cybersecurity Academy",
+    "id": "palo-alto-network-fundamentals",
+    "category": "Cloud & Cybersecurity",
+    "issue_date": "2026-07-30",
+    "file_path": "/certificates/palo-alto-network-security-fundamentals.pdf",
+    "format": "pdf",
+    "verification_url": "https://paloaltonetworksacademy.net/mod/customcert/verify_certificate.php",
+    "title": "Network Security Fundamentals",
+    "featured": false
+  },
+  {
+    "issuer": "Palo Alto Networks Cybersecurity Academy",
+    "id": "palo-alto-secops-fundamentals",
+    "category": "Cloud & Cybersecurity",
+    "issue_date": "2026-08-19",
+    "file_path": "/certificates/palo-alto-security-operations-fundamentals.pdf",
+    "format": "pdf",
+    "verification_url": "https://paloaltonetworksacademy.net/mod/customcert/verify_certificate.php",
+    "title": "Security Operations Fundamentals",
+    "featured": false
+  },
+  {
+    "issuer": "Palo Alto Networks Cybersecurity Academy",
+    "id": "palo-alto-cyber-foundation",
+    "category": "Cloud & Cybersecurity",
+    "issue_date": "2026-07-29",
+    "file_path": "/certificates/palo-alto-cybersecurity-foundation.pdf",
+    "format": "pdf",
+    "verification_url": "https://paloaltonetworksacademy.net/mod/customcert/verify_certificate.php",
+    "title": "Cybersecurity Foundation",
+    "featured": false
+  },
+  {
+    "issuer": "Awaaz Leadership Labs & Unpollute",
+    "id": "awaaz-design-thinking",
+    "category": "Professional Development",
+    "issue_date": "2026-02-10",
+    "file_path": "/certificates/awaaz-design-thinking-problem-solving-2026.jpg",
+    "format": "jpg",
+    "verification_url": null,
+    "title": "Design Thinking on Problem Solving (Participation)",
+    "featured": false
+  },
+  {
+    "issuer": "E-Cell, IIT Bombay",
+    "id": "iitb-nec-rank37",
+    "category": "Achievement",
+    "issue_date": "2025",
+    "file_path": "/certificates/iitb-nec-2025-rank37.jpg",
+    "format": "jpg",
+    "verification_url": null,
+    "title": "National Entrepreneurship Challenge 2025 – Rank 37 (Basic Track)",
+    "featured": false
+  },
+  {
+    "issuer": "JPMorgan Chase",
+    "id": "jpmorgan-generationtech",
+    "category": "Achievement",
+    "issue_date": "2025-05-03",
+    "file_path": "/certificates/jpmorgan-generationtech-2025-participant.jpg",
+    "format": "jpg",
+    "verification_url": null,
+    "title": "GenerationTech Design Challenge 2025 – Participant",
+    "featured": false
+  },
+  {
+    "issuer": "G.L. Bajaj Institute of Technology & Management / GSSoC 2026",
+    "id": "gssoc-2026-contributor",
+    "category": "Achievement",
+    "issue_date": "2026",
+    "file_path": "/certificates/gssoc-2026-contributor.jpg",
+    "format": "jpg",
+    "verification_url": null,
+    "title": "GirlScript Summer of Code 2026 – Contributor Selection",
+    "featured": false
+  }
+]

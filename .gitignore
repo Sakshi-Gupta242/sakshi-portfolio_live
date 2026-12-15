@@ -1,0 +1,35 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local database & private resume files
+*.db
+*.sqlite
+*.sqlite3
+backend/private_storage/*.pdf
+!backend/private_storage/.gitkeep
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
