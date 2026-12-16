@@ -10,7 +10,7 @@ import os
 import sys
 
 from app.core.config import get_settings
-from app.core.security import hash_password
+from app.core.security import hash_password, validate_admin_password
 from app.database.session import SessionLocal, engine
 from app.models import AdminUser, Base
 
@@ -29,8 +29,10 @@ def main() -> int:
             print("Passwords do not match.", file=sys.stderr)
             return 1
 
-    if len(password) < 10:
-        print("Admin password must be at least 10 characters.", file=sys.stderr)
+    try:
+        validate_admin_password(password, email=email)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
         return 1
 
     db = SessionLocal()

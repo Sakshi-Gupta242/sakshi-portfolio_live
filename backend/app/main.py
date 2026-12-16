@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.admin import router as admin_router
 from app.api.public import router as public_router
 from app.core.config import get_settings
+from app.core.security import validate_admin_password
 from app.database.session import engine
 from app.models import Base
 
@@ -25,6 +26,11 @@ async def lifespan(_: FastAPI):
             raise RuntimeError(
                 "Production environment requires a strong JWT_SECRET_KEY (32+ characters)."
             )
+        if settings.ADMIN_INITIAL_PASSWORD.strip():
+            try:
+                validate_admin_password(settings.ADMIN_INITIAL_PASSWORD, email=settings.ADMIN_EMAIL)
+            except ValueError as exc:
+                raise RuntimeError(f"Invalid production ADMIN_INITIAL_PASSWORD: {exc}") from exc
     elif settings.DATABASE_URL.startswith("sqlite"):
         # Ensure local dev SQLite schema exists automatically; PostgreSQL uses Alembic migrations.
         Base.metadata.create_all(bind=engine)

@@ -431,4 +431,55 @@ def test_production_guard_rejects_sqlite_and_weak_jwt(monkeypatch):
         with TestClient(app):
             pass
 
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://user:pass@db.example.com:5432/app")
+    monkeypatch.setenv("JWT_SECRET_KEY", "a-very-strong-random-production-secret-key-48-chars-long")
+    monkeypatch.setenv("ADMIN_INITIAL_PASSWORD", "ChangeMeToAStrongPassword!123")
+    get_settings.cache_clear()
+
+    app_bad_pw = create_app()
+    with pytest.raises(RuntimeError, match="ADMIN_INITIAL_PASSWORD"):
+        with TestClient(app_bad_pw):
+            pass
+
+    get_settings.cache_clear()
+
+
+def test_seed_admin_rejects_placeholder_and_short_passwords(tmp_path, monkeypatch):
+    import seed_admin
+    from app.core.config import get_settings
+    from app.core.security import validate_admin_password, verify_password
+
+    for bad in (
+        "short123",
+        "ChangeMeToAStrongPassword!123",
+        "changeme12345",
+        "password123",
+        "SakshiPortfolio#2026",
+        "sakshigupta8486@gmail.com",
+    ):
+        with pytest.raises(ValueError):
+            validate_admin_password(bad, email="sakshigupta8486@gmail.com")
+
+    temp_db = tmp_path / "seed_test.db"
+    test_engine = create_engine(f"sqlite:///{temp_db.as_posix()}", connect_args={"check_same_thread": False})
+    TestSession = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
+
+    monkeypatch.setattr(seed_admin, "engine", test_engine)
+    monkeypatch.setattr(seed_admin, "SessionLocal", TestSession)
+    monkeypatch.setenv("ADMIN_EMAIL", "sakshigupta8486@gmail.com")
+    get_settings.cache_clear()
+
+    # Rejects .env.example placeholder password
+    monkeypatch.setenv("ADMIN_INITIAL_PASSWORD", "ChangeMeToAStrongPassword!123")
+    assert seed_admin.main() == 1
+
+    # Accepts unique strong password
+    monkeypatch.setenv("ADMIN_INITIAL_PASSWORD", "UniqueProductionPass!9482")
+    assert seed_admin.main() == 0
+
+    db = TestSession()
+    user = db.query(AdminUser).filter(AdminUser.email == "sakshigupta8486@gmail.com").first()
+    assert user is not None
+    assert verify_password("UniqueProductionPass!9482", user.password_hash) is True
+    db.close()
     get_settings.cache_clear()

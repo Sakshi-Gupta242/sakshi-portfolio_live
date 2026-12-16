@@ -19,6 +19,42 @@ _password_hasher = PasswordHasher(
 )
 
 
+_DISALLOWED_ADMIN_PASSWORDS = frozenset(
+    {
+        "changemetoastrongpassword!123",
+        "changemetostrongpassword!123",
+        "changeme1234",
+        "changeme!123",
+        "password123",
+        "password1234",
+        "admin12345",
+        "admin123456",
+        "qwerty12345",
+        "1234567890",
+        "defaultpassword",
+        "replace-with-strong-password",
+        "sakshiportfolio#2026",
+    }
+)
+
+
+def validate_admin_password(password: str, email: str = "") -> None:
+    """Enforce minimum length and reject example/placeholder/default admin passwords."""
+    if len(password) < 10:
+        raise ValueError("Admin password must be at least 10 characters.")
+    normalized = password.strip().lower()
+    if (
+        normalized in _DISALLOWED_ADMIN_PASSWORDS
+        or normalized.startswith("changeme")
+        or normalized.startswith("replace-with")
+    ):
+        raise ValueError(
+            "Refusing to use an example, placeholder, or default admin password. Choose a unique strong password."
+        )
+    if email and normalized == email.strip().lower():
+        raise ValueError("Admin password must not match the admin email address.")
+
+
 def hash_password(password: str) -> str:
     return _password_hasher.hash(password)
 
