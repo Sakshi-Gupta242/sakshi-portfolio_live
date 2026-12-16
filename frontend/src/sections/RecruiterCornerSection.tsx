@@ -7,7 +7,7 @@ interface RecruiterCornerSectionProps {
   onRequestResume: () => void;
 }
 
-export function RecruiterCornerSection({ onRequestResume }: RecruiterCornerSectionProps) {
+export function RecruiterCornerSection({ onRequestResume: _onRequestResume }: RecruiterCornerSectionProps) {
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -32,16 +32,17 @@ export function RecruiterCornerSection({ onRequestResume }: RecruiterCornerSecti
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <motion.button
-                type="button"
+              <motion.a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={onRequestResume}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink text-ivory text-xs font-medium tracking-[0.08em] uppercase hover:bg-accent-deep transition-colors"
               >
                 <FileText className="w-3.5 h-3.5" />
                 View / Request Resume
-              </motion.button>
+              </motion.a>
 
               <button
                 type="button"

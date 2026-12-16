@@ -8,7 +8,7 @@ interface HeroSectionProps {
   onRequestResume: () => void;
 }
 
-export function HeroSection({ onRequestResume }: HeroSectionProps) {
+export function HeroSection({ onRequestResume: _onRequestResume }: HeroSectionProps) {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -131,16 +131,17 @@ export function HeroSection({ onRequestResume }: HeroSectionProps) {
                 Contact Me
               </motion.button>
 
-              <motion.button
-                type="button"
+              <motion.a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={onRequestResume}
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-accent/35 bg-lavender-tint/65 text-accent-deep text-xs font-medium tracking-[0.12em] uppercase hover:bg-lavender-tint transition-colors duration-200"
               >
                 <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                 Request My Resume
-              </motion.button>
+              </motion.a>
             </motion.div>
 
             {/* Social Links */}

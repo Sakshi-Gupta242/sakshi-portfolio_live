@@ -17,7 +17,7 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export function Navbar({ activeSection, onRequestResume }: NavbarProps) {
+export function Navbar({ activeSection, onRequestResume: _onRequestResume }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (id: string) => {
@@ -74,14 +74,15 @@ export function Navbar({ activeSection, onRequestResume }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onRequestResume}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink text-ivory text-[12px] font-medium tracking-[0.12em] uppercase hover:bg-accent-deep transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-ivory"
           >
             <Lock className="w-3.5 h-3.5" aria-hidden="true" />
             Request Resume
-          </button>
+          </a>
 
           <button
             type="button"
@@ -125,17 +126,16 @@ export function Navbar({ activeSection, onRequestResume }: NavbarProps) {
                   </a>
                 );
               })}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onRequestResume();
-                }}
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
                 className="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-ink text-ivory text-xs font-medium tracking-[0.14em] uppercase hover:bg-accent-deep transition-colors"
               >
                 <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                 Request Resume
-              </button>
+              </a>
             </nav>
           </motion.div>
         )}

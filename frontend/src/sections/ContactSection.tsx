@@ -17,7 +17,7 @@ const INITIAL_CONTACT = {
   website: '',
 };
 
-export function ContactSection({ onRequestResume }: ContactSectionProps) {
+export function ContactSection({ onRequestResume: _onRequestResume }: ContactSectionProps) {
   const [form, setForm] = useState(INITIAL_CONTACT);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -131,14 +131,15 @@ export function ContactSection({ onRequestResume }: ContactSectionProps) {
               <p className="mt-2 text-xs sm:text-sm text-muted leading-relaxed">
                 Share your details via the resume access form to receive an instant, time-limited link to view and download my resume.
               </p>
-              <button
-                type="button"
-                onClick={onRequestResume}
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-ivory text-xs font-medium tracking-[0.12em] uppercase hover:bg-accent-deep transition-colors"
               >
                 <Lock className="w-3.5 h-3.5" />
                 Request My Resume
-              </button>
+              </a>
             </div>
           </Reveal>
 
