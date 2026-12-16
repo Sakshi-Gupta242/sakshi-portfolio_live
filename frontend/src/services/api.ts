@@ -11,8 +11,27 @@ import type {
   ResumeRequestResponse,
 } from '../types';
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
-const RESOLVED_API_BASE = API_BASE.endsWith('/api') ? API_BASE : `${API_BASE}/api`;
+function resolveApiBase(): { baseUrl: string; isRelativeProdFallback: boolean } {
+  const raw = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/^['"]|['"]$/g, '');
+  if (!raw) {
+    return { baseUrl: '/api', isRelativeProdFallback: import.meta.env.PROD };
+  }
+
+  const withScheme =
+    raw.startsWith('/') || /^https?:\/\//i.test(raw)
+      ? raw
+      : /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(raw)
+        ? `http://${raw}`
+        : `https://${raw}`;
+  const clean = withScheme.replace(/\/+$/, '');
+  return {
+    baseUrl: clean.endsWith('/api') ? clean : `${clean}/api`,
+    isRelativeProdFallback: false,
+  };
+}
+
+const { baseUrl: RESOLVED_API_BASE, isRelativeProdFallback: IS_RELATIVE_PROD_FALLBACK } =
+  resolveApiBase();
 
 const ADMIN_TOKEN_KEY = 'sakshi_portfolio_admin_token';
 
@@ -61,13 +80,22 @@ async function requestJson<T>(
     }
   }
 
+  const useCredentials =
+    requireAdminAuth || path === '/admin/login' || path === '/admin/logout';
+
   const response = await fetch(`${RESOLVED_API_BASE}${path}`, {
     ...options,
     headers,
-    credentials: 'include',
+    credentials: useCredentials ? 'include' : 'omit',
   });
 
   if (!response.ok) {
+    if (IS_RELATIVE_PROD_FALLBACK && (response.status === 404 || response.status === 405)) {
+      throw new ApiError(
+        'Backend API URL is not configured for this Vercel deployment. Set VITE_API_BASE_URL to your Render backend URL and redeploy.',
+        response.status
+      );
+    }
     let detail = `Request failed (${response.status})`;
     try {
       const errData = await response.json();

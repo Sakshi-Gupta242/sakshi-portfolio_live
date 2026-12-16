@@ -79,7 +79,7 @@ export function AdminLoginPage() {
 
           <h1 className="font-serif text-3xl font-medium text-ink">Admin Sign In</h1>
           <p className="mt-2 text-sm text-muted leading-relaxed">
-            Sign in to review resume access requests, approve or decline visitors, and manage private resume storage.
+            Sign in to monitor resume access logs, manage link revocations, review contact inquiries, and manage private resume storage.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>

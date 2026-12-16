@@ -1,11 +1,25 @@
 from functools import lru_cache
 from pathlib import Path
 from typing import List
+from urllib.parse import urlparse
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _normalize_origin(raw: str) -> str:
+    cleaned = raw.strip().strip("'\"")
+    if not cleaned:
+        return ""
+    if not cleaned.startswith(("http://", "https://")):
+        scheme = "http" if cleaned.startswith(("localhost", "127.0.0.1")) else "https"
+        cleaned = f"{scheme}://{cleaned}"
+    parsed = urlparse(cleaned)
+    if not parsed.scheme or not parsed.netloc:
+        return ""
+    return f"{parsed.scheme}://{parsed.netloc}".rstrip("/")
 
 
 class Settings(BaseSettings):
@@ -19,6 +33,7 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
     FRONTEND_URL: str = "http://localhost:5173"
     ALLOWED_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    ALLOWED_ORIGIN_REGEX: str = ""
 
     DATABASE_URL: str = f"sqlite:///{(BACKEND_ROOT / 'portfolio.db').as_posix()}"
 
@@ -64,8 +79,12 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> List[str]:
-        origins = [o.strip().rstrip("/") for o in self.ALLOWED_ORIGINS.split(",") if o.strip()]
-        frontend = self.FRONTEND_URL.strip().rstrip("/")
+        origins: List[str] = []
+        for entry in self.ALLOWED_ORIGINS.split(","):
+            normalized = _normalize_origin(entry)
+            if normalized and normalized not in origins:
+                origins.append(normalized)
+        frontend = _normalize_origin(self.FRONTEND_URL)
         if frontend and frontend not in origins:
             origins.append(frontend)
         return origins
@@ -83,6 +102,7 @@ class Settings(BaseSettings):
         return (
             self.OWNER_NOTIFICATION_EMAIL.strip()
             or self.PORTFOLIO_OWNER_EMAIL.strip()
+            or self.ADMIN_EMAIL.strip()
             or "sakshigupta.emailcontact@gmail.com"
         )
 

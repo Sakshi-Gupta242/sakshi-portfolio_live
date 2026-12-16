@@ -483,3 +483,83 @@ def test_seed_admin_rejects_placeholder_and_short_passwords(tmp_path, monkeypatc
     assert verify_password("UniqueProductionPass!9482", user.password_hash) is True
     db.close()
     get_settings.cache_clear()
+
+
+def test_vercel_render_cors_preflight_and_proxy_headers(monkeypatch):
+    from app.core.config import get_settings
+
+    monkeypatch.setenv("FRONTEND_URL", "https://sakshi-portfolio.vercel.app/")
+    monkeypatch.setenv("ALLOWED_ORIGINS", "sakshi-portfolio-preview.vercel.app/some-path")
+    monkeypatch.setenv("ALLOWED_ORIGIN_REGEX", r"https://sakshi-portfolio-.*\.vercel\.app")
+    get_settings.cache_clear()
+
+    settings = get_settings()
+    assert "https://sakshi-portfolio.vercel.app" in settings.cors_origins
+    assert "https://sakshi-portfolio-preview.vercel.app" in settings.cors_origins
+
+    app = create_app()
+    with TestClient(app) as cors_client:
+        preflight = cors_client.options(
+            "/api/resume-requests",
+            headers={
+                "Origin": "https://sakshi-portfolio.vercel.app",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "Content-Type",
+            },
+        )
+        assert preflight.status_code == 200
+        assert preflight.headers.get("access-control-allow-origin") == "https://sakshi-portfolio.vercel.app"
+
+        regex_preflight = cors_client.options(
+            "/api/resume-requests",
+            headers={
+                "Origin": "https://sakshi-portfolio-git-main.vercel.app",
+                "Access-Control-Request-Method": "POST",
+            },
+        )
+        assert regex_preflight.status_code == 200
+        assert (
+            regex_preflight.headers.get("access-control-allow-origin")
+            == "https://sakshi-portfolio-git-main.vercel.app"
+        )
+
+    get_settings.cache_clear()
+
+
+def test_forwarded_proxy_headers_on_signed_resume_urls(test_db_and_client, monkeypatch):
+    _, client = test_db_and_client
+    monkeypatch.setattr(
+        email_service,
+        "send_visitor_resume_access_email",
+        lambda **kwargs: EmailSendResult(sent=True, detail="Accepted by Resend API."),
+    )
+    monkeypatch.setattr(
+        email_service,
+        "notify_owner_new_request",
+        lambda **kwargs: EmailSendResult(sent=True, detail="Accepted by Resend API."),
+    )
+
+    req_res = client.post(
+        "/api/resume-requests",
+        json={
+            "full_name": "Rohan Verma",
+            "email": "rohan@example.com",
+            "company": "Cloud Systems",
+            "designation": "Engineering Manager",
+            "purpose": "Evaluating candidate profile",
+        },
+    )
+    assert req_res.status_code == 201
+    token = req_res.json()["access_token"]
+
+    verify_res = client.get(
+        f"/api/resume-access/{token}",
+        headers={
+            "x-forwarded-proto": "https,http",
+            "x-forwarded-host": "sakshi-portfolio-api.onrender.com,internal",
+        },
+    )
+    assert verify_res.status_code == 200
+    body = verify_res.json()
+    assert body["view_url"].startswith("https://sakshi-portfolio-api.onrender.com/api/resume-access/file?")
+    assert body["download_url"].startswith("https://sakshi-portfolio-api.onrender.com/api/resume-access/file?")
